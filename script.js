@@ -1,0 +1,91 @@
+const editor = document.querySelector(".editor");
+const preview = document.querySelector(".preview");
+const pdfBtn = document.querySelector(".pdf-button");
+const toggleBtn = document.querySelector(".dark-theme");
+const fileInput = document.getElementById("fileInput");
+const openFileBtn = document.getElementById("openFileBtn");
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+    document.body.classList.add("dark");
+}
+
+// Markdown settings
+marked.setOptions({
+    breaks: true,
+    gfm: true
+});
+
+// Function to update preview (single source of truth)
+function updatePreview(content) {
+    preview.innerHTML = marked.parse(content);
+}
+
+// Load saved content OR default text
+const saved = localStorage.getItem("md");
+
+if (saved) {
+    editor.value = saved;
+} else {
+    editor.value = `# Welcome
+Start typing markdown here...`;
+}
+
+// Initial render
+updatePreview(editor.value);
+
+// Live typing → preview + save
+editor.addEventListener("input", () => {
+    const value = editor.value;
+    updatePreview(value);
+    localStorage.setItem("md", value);
+});
+
+// PDF export
+pdfBtn.addEventListener("click", () => {
+    window.print();
+});
+
+// Dark mode toggle
+toggleBtn.addEventListener("click", () => {
+
+    document.body.classList.toggle("dark");
+
+    const isDark = document.body.classList.contains("dark");
+
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+});
+
+// Open file button → trigger file input
+openFileBtn.addEventListener("click", () => {
+    fileInput.click();
+});
+
+// Read markdown file
+fileInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+        const validExtensions = [".md",".markdown",".txt"];
+
+        const isValid = validExtensions.some(ext =>
+        file.name.toLowerCase().endsWith(ext)
+        );
+
+    if (!isValid) {
+        alert("Please select a markdown file.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = (event) => {
+        const content = event.target.result;
+
+        editor.value = content;
+        updatePreview(content);
+        localStorage.setItem("md", content);
+    };
+
+    reader.readAsText(file);
+});
