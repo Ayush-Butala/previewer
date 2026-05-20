@@ -5,6 +5,7 @@ const toggleBtn = document.querySelector(".dark-theme");
 const fileInput = document.getElementById("fileInput");
 const openFileBtn = document.getElementById("openFileBtn");
 const savedTheme = localStorage.getItem("theme");
+const divider = document.querySelector(".divider");
 
 if (savedTheme === "dark") {
     document.body.classList.add("dark");
@@ -88,4 +89,30 @@ fileInput.addEventListener("change", (e) => {
     };
 
     reader.readAsText(file);
+});
+
+// Divider added
+let isDragging = false;
+
+divider.addEventListener("mousedown", () => {
+    isDragging = true;
+});
+
+document.addEventListener("mouseup", () => {
+    isDragging = false;
+});
+
+document.addEventListener("mousemove", (e) => {
+
+    if (!isDragging) return;
+
+    const containerWidth = document.querySelector(".container").offsetWidth;
+
+    const leftWidth = (e.clientX / containerWidth) * 100;
+
+    if (leftWidth < 20 || leftWidth > 80) return;
+
+    editor.style.width = `${leftWidth}%`;
+
+    preview.style.width = `${100 - leftWidth}%`;
 });
