@@ -42,13 +42,21 @@ README Previewer supports LaTeX mathematical expressions using KaTeX, making it 
 
 ### Examples
 
-**Inline Equation**
+#### 1. Inline Equation
+
+**Input:**
 
 ```latex
 $E=mc^2$
 ```
 
-**Block Equation**
+**Output:**
+
+$E=mc^2$
+
+#### 2. Block Equation
+
+**Input:**
 
 ```latex
 $$
@@ -56,7 +64,15 @@ $$
 $$
 ```
 
-**Summation**
+**Output:**
+
+$$
+\frac{a+b}{c+d}
+$$
+
+#### 3. Summation
+
+**Input:**
 
 ```latex
 \[
@@ -64,7 +80,15 @@ $$
 \]
 ```
 
-**Integration**
+**Output:**
+
+$$
+\sum_{i=1}^{n}x_i
+$$
+
+#### 4. Integration
+
+**Input:**
 
 ```latex
 \[
@@ -72,7 +96,15 @@ $$
 \]
 ```
 
-**Matrix**
+**Output:**
+
+$$
+\int_0^1 x^2\,dx=\frac{1}{3}
+$$
+
+#### 5. Matrix
+
+**Input:**
 
 ```latex
 \[
@@ -82,6 +114,15 @@ $$
 \end{bmatrix}
 \]
 ```
+
+**Output:**
+
+$$
+\begin{bmatrix}
+1 & 2 \\
+3 & 4
+\end{bmatrix}
+$$
 
 All supported mathematical expressions are rendered in real time alongside regular Markdown.
 
