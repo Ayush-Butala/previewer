@@ -25,12 +25,12 @@ marked.use({
             level: "block",
 
             start(src) {
-                return src.match(/\\\[|\$\$/)?.index;
+                return src.match(/\\{1,2}\[|\$\$/)?.index;
             },
 
             tokenizer(src) {
                 const match = src.match(
-                    /^(?:\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$)[ \t]*(?:\n|$)/
+                    /^(?:\\{1,2}\[([\s\S]+?)\\{1,2}\]|\$\$([\s\S]+?)\$\$)[ \t]*(?:\n|$)/
                 );
 
                 if (match) {
@@ -56,12 +56,12 @@ marked.use({
             level: "inline",
 
             start(src) {
-                return src.match(/\\\(|\$/)?.index;
+                return src.match(/\\{1,2}\(|\$/)?.index;
             },
 
             tokenizer(src) {
                 const match = src.match(
-                    /^(?:\\\((.+?)\\\)|\$(?!\$)([^\n$]+?)\$)/
+                    /^(?:\\{1,2}\(([^\n]+?)\\{1,2}\)|\$(?![\s$])([^\n$]+?)(?<!\s)\$(?![\d$]))/
                 );
 
                 if (match) {
