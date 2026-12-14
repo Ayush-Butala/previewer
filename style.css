@@ -303,3 +303,27 @@ body.dark .preview {
     background: #121212;
     color: #eaeaea;
 }
+
+/* LaTeX mathematical equations */
+
+.preview .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 0;
+    margin: 16px 0;
+}
+
+.preview .katex {
+    font-size: 1.1em;
+}
+
+body.dark .preview .katex {
+    color: inherit;
+}
+
+@media print {
+    .preview .katex-display {
+        overflow: visible;
+        break-inside: avoid;
+    }
+}

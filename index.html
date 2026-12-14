@@ -2,7 +2,14 @@
 <html lang="en">
   <head>
     <title>Previewer</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+    />
+
     <link rel="stylesheet" href="style.css" />
+
     <link rel="icon" type="image/png" href="assets/favicon.png" />
   </head>
   <body>
@@ -39,6 +46,9 @@
     </div>
     <input type="file" id="fileInput" accept=".md,.markdown,.txt" hidden />
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+
     <script src="script.js"></script>
   </body>
 </html>

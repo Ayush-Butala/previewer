@@ -17,6 +17,73 @@ marked.setOptions({
     gfm: true
 });
 
+// LaTeX mathematical rendering
+marked.use({
+    extensions: [
+        {
+            name: "blockMath",
+            level: "block",
+
+            start(src) {
+                return src.match(/\\\[|\$\$/)?.index;
+            },
+
+            tokenizer(src) {
+                const match = src.match(
+                    /^(?:\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$)[ \t]*(?:\n|$)/
+                );
+
+                if (match) {
+                    return {
+                        type: "blockMath",
+                        raw: match[0],
+                        text: (match[1] ?? match[2]).trim()
+                    };
+                }
+            },
+
+            renderer(token) {
+                return katex.renderToString(token.text, {
+                    displayMode: true,
+                    throwOnError: false,
+                    trust: false
+                });
+            }
+        },
+
+        {
+            name: "inlineMath",
+            level: "inline",
+
+            start(src) {
+                return src.match(/\\\(|\$/)?.index;
+            },
+
+            tokenizer(src) {
+                const match = src.match(
+                    /^(?:\\\((.+?)\\\)|\$(?!\$)([^\n$]+?)\$)/
+                );
+
+                if (match) {
+                    return {
+                        type: "inlineMath",
+                        raw: match[0],
+                        text: (match[1] ?? match[2]).trim()
+                    };
+                }
+            },
+
+            renderer(token) {
+                return katex.renderToString(token.text, {
+                    displayMode: false,
+                    throwOnError: false,
+                    trust: false
+                });
+            }
+        }
+    ]
+});
+
 // Function to update preview (single source of truth)
 function updatePreview(content) {
     preview.innerHTML = marked.parse(content);
