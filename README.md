@@ -1,8 +1,8 @@
 # README Previewer
 
-A lightweight markdown previewer built using HTML, CSS, and JavaScript.
+A lightweight Markdown previewer built using HTML, CSS, and JavaScript.
 
-This project provides a clean split-screen interface for writing and previewing Markdown in real time. It also supports dark mode, PDF export, local autosave, and opening markdown files directly from your system.
+This project provides a clean split-screen interface for writing and previewing Markdown in real time. It supports LaTeX mathematical rendering, dark mode, PDF export, local autosave, and opening Markdown files directly from your system.
 
 ---
 
@@ -10,12 +10,80 @@ This project provides a clean split-screen interface for writing and previewing 
 
 - Live Markdown Preview
 - GitHub-style Markdown Rendering
+- LaTeX Mathematical Rendering using KaTeX
+- Inline and Block Mathematical Equations
+- Support for Fractions, Matrices, Integrals, and Summations
+- Support for Standard and Double-Escaped LaTeX Delimiters
 - Dark Mode
 - Export Preview as PDF
 - Open Local Markdown Files
 - Local Autosave using localStorage
 - Responsive Split-Screen Layout
 - Clean Minimal UI
+
+---
+
+---
+
+## Mathematical Rendering
+
+README Previewer supports LaTeX mathematical expressions using KaTeX, making it useful for technical documentation, academic writing, research papers, and mathematical notes.
+
+### Supported Syntax
+
+| Format              | Delimiters  |
+| ------------------- | ----------- |
+| Inline Math         | `$...$`     |
+| Block Math          | `$$...$$`   |
+| LaTeX Inline Math   | `\(...\)`   |
+| LaTeX Block Math    | `\[...\]`   |
+| Escaped Inline Math | `\\(...\\)` |
+| Escaped Block Math  | `\\[...\\]` |
+
+### Examples
+
+**Inline Equation**
+
+```latex
+$E=mc^2$
+```
+
+**Block Equation**
+
+```latex
+$$
+\frac{a+b}{c+d}
+$$
+```
+
+**Summation**
+
+```latex
+\[
+\sum_{i=1}^{n}x_i
+\]
+```
+
+**Integration**
+
+```latex
+\[
+\int_0^1 x^2\,dx=\frac{1}{3}
+\]
+```
+
+**Matrix**
+
+```latex
+\[
+\begin{bmatrix}
+1 & 2 \\
+3 & 4
+\end{bmatrix}
+\]
+```
+
+All supported mathematical expressions are rendered in real time alongside regular Markdown.
 
 ---
 
@@ -33,10 +101,15 @@ This project provides a clean split-screen interface for writing and previewing 
 
 ## Tech Stack
 
-- HTML
-- CSS
+## Tech Stack
+
+- HTML5
+- CSS3
 - JavaScript
-- Marked.js
+- [Marked.js](https://marked.js.org/) - Markdown parsing
+- [KaTeX](https://katex.org/) - LaTeX mathematical rendering
+- LocalStorage API - Local content persistence
+- GitHub Pages - Web deployment
 
 ---
 
@@ -77,18 +150,27 @@ README-Previewer/
 
 - Local image rendering is limited in browser mode because of browser security restrictions.
 - Saving directly to the same opened file is not supported in the browser version.
+- An internet connection is required to load external CDN dependencies.
+- Some advanced LaTeX commands may not be supported by KaTeX.
+- Mathematical rendering is limited to supported LaTeX expressions and is not a complete LaTeX document compiler.
 
-These features are planned for the Electron desktop version.
+Desktop-specific improvements are planned for the Electron version.
 
 ---
 
 ## Future Improvements
 
-- An Electron desktop version is planned for future releases.
+- Electron Desktop Version
 - Better Local Image Support
 - Drag & Drop Markdown Files
 - Syntax Highlighting
 - Keyboard Shortcuts
+- Mermaid Diagram Rendering
+- HTML Export
+- Synchronized Editor and Preview Scrolling
+- Word and Character Counter
+- Offline Support
+- HTML Sanitization for Secure Markdown Rendering
 
 ---
 
