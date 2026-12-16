@@ -371,3 +371,23 @@ body.dark .toolbar .mode-btn.active {
     align-items: center;
     flex-wrap: wrap;
 }
+
+/* Paginated LaTeX preview */
+
+.preview.latex-preview {
+    padding: 0;
+    max-width: none;
+    overflow: hidden;
+    background: #e5e7eb;
+}
+
+.latex-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+body.dark .preview.latex-preview {
+    background: #161b22;
+}

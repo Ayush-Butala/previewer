@@ -1,20 +1,29 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Previewer</title>
 
+    <!-- KaTeX stylesheet -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
     />
 
-    <link rel="stylesheet" href="style.css?v=1.1.1" />
+    <!-- Main application stylesheet -->
+    <link rel="stylesheet" href="style.css?v=1.1.4" />
+
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/favicon.png" />
   </head>
+
   <body>
     <div class="toolbar">
       <div class="toolbar-left">
         <button id="openFileBtn">Open File</button>
+        <button id="downloadSourceBtn">Download Source</button>
         <button class="pdf-button">Export PDF</button>
         <button class="dark-theme">Dark Mode</button>
 
@@ -28,10 +37,12 @@
           </button>
         </div>
       </div>
+
       <div class="toolbar-right">
         <a
           href="https://github.com/Ayush-Butala"
           target="_blank"
+          rel="noopener noreferrer"
           class="github-link"
         >
           <svg
@@ -42,22 +53,33 @@
             fill="currentColor"
           >
             <path
-              d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.744.082-.729.082-.729 1.205.085 1.84 1.238 1.84 1.238 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.305-5.466-1.335-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.52 11.52 0 013.003-.405c1.02.005 2.045.138 3.003.405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.435.375.81 1.102.81 2.222 0 1.605-.015 2.895-.015 3.285 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"
+              d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.61-1.757-1.61-1.757-1.09-.744.082-.729.082-.729 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.465-2.382 1.235-3.222-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.52 11.52 0 013.003-.405c1.02.005 2.045.138 3.045.405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.912 1.23 3.222 0 4.61-2.805 5.625-5.475 5.925.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"
             />
           </svg>
         </a>
       </div>
     </div>
+
+    <!-- Editor and preview -->
     <div class="container">
       <textarea class="editor"></textarea>
       <div class="divider"></div>
       <div class="preview"></div>
     </div>
-    <input type="file" id="fileInput" accept=".md,.markdown,.txt" hidden />
+
+    <!-- File input -->
+    <input type="file" id="fileInput" accept=".md,.markdown,.txt,.tex" hidden />
+
+    <!-- Markdown rendering -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
+    <!-- Mathematical equation rendering -->
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 
-    <script src="script.js?v=1.1.1"></script>
+    <!-- LaTeX document rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/latex.js@0.12.6/dist/latex.js"></script>
+
+    <!-- Main application JavaScript -->
+    <script src="script.js?v=1.1.12"></script>
   </body>
 </html>
