@@ -327,3 +327,47 @@ body.dark .preview .katex {
         break-inside: avoid;
     }
 }
+
+/* Markdown and LaTeX mode switch */
+
+.mode-switch {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--muted);
+}
+
+.toolbar .mode-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 14px;
+    font-weight: 500;
+    border-radius: 5px;
+    color: var(--text);
+}
+
+.toolbar .mode-btn.active {
+    background: var(--link);
+    color: white;
+}
+
+.toolbar .mode-btn:hover {
+    opacity: 0.85;
+}
+
+body.dark .toolbar .mode-btn.active {
+    color: #0d1117;
+}
+
+.toolbar button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.toolbar-left {
+    align-items: center;
+    flex-wrap: wrap;
+}

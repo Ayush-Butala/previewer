@@ -8,8 +8,7 @@
       href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
     />
 
-    <link rel="stylesheet" href="style.css?v=1.1.0" />
-
+    <link rel="stylesheet" href="style.css?v=1.1.1" />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
   </head>
   <body>
@@ -18,6 +17,16 @@
         <button id="openFileBtn">Open File</button>
         <button class="pdf-button">Export PDF</button>
         <button class="dark-theme">Dark Mode</button>
+
+        <div class="mode-switch">
+          <button id="markdownMode" class="mode-btn active" aria-pressed="true">
+            Markdown
+          </button>
+
+          <button id="latexMode" class="mode-btn" aria-pressed="false">
+            LaTeX
+          </button>
+        </div>
       </div>
       <div class="toolbar-right">
         <a
@@ -49,6 +58,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 
-    <script src="script.js?v=1.1.0"></script>
+    <script src="script.js?v=1.1.1"></script>
   </body>
 </html>

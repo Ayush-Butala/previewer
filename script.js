@@ -7,6 +7,43 @@ const openFileBtn = document.getElementById("openFileBtn");
 const savedTheme = localStorage.getItem("theme");
 const divider = document.querySelector(".divider");
 
+// Editor mode controls
+const markdownModeBtn = document.getElementById("markdownMode");
+const latexModeBtn = document.getElementById("latexMode");
+
+// Restore the previously selected mode
+let currentMode =
+    localStorage.getItem("editorMode") === "latex"
+        ? "latex"
+        : "markdown";
+
+// Default editor content
+const defaultContent = {
+    markdown: `# Welcome
+
+Start typing markdown here...`,
+
+    latex: String.raw`\documentclass{article}
+
+\begin{document}
+
+\section{Welcome}
+
+Start typing LaTeX here.
+
+\[
+E=mc^2
+\]
+
+\end{document}`
+};
+
+// Separate storage keys
+const storageKeys = {
+    markdown: "md",
+    latex: "latex"
+};
+
 if (savedTheme === "dark") {
     document.body.classList.add("dark");
 }
@@ -84,29 +121,83 @@ marked.use({
     ]
 });
 
-// Function to update preview (single source of truth)
+// Update preview based on the current mode
 function updatePreview(content) {
-    preview.innerHTML = marked.parse(content);
+    if (currentMode === "markdown") {
+        preview.innerHTML = marked.parse(content);
+    } else {
+        preview.textContent =
+            "LaTeX mode is active. Document rendering will be added soon.";
+    }
 }
 
-// Load saved content OR default text
-const saved = localStorage.getItem("md");
-
-if (saved) {
-    editor.value = saved;
-} else {
-    editor.value = `# Welcome
-Start typing markdown here...`;
+// Save the current editor content
+function saveContent() {
+    localStorage.setItem(
+        storageKeys[currentMode],
+        editor.value
+    );
 }
 
-// Initial render
-updatePreview(editor.value);
+// Load content for the current mode
+function loadContent() {
+    editor.value =
+        localStorage.getItem(storageKeys[currentMode])
+        ?? defaultContent[currentMode];
 
-// Live typing → preview + save
+    updatePreview(editor.value);
+}
+
+// Update the active mode buttons
+function updateModeButtons() {
+    const isMarkdown = currentMode === "markdown";
+
+    markdownModeBtn.classList.toggle("active", isMarkdown);
+    latexModeBtn.classList.toggle("active", !isMarkdown);
+
+    markdownModeBtn.setAttribute("aria-pressed", isMarkdown);
+    latexModeBtn.setAttribute("aria-pressed", !isMarkdown);
+
+    editor.placeholder = isMarkdown
+        ? "Start typing Markdown..."
+        : "Start typing LaTeX...";
+
+    // Temporarily disable unsupported LaTeX features
+    openFileBtn.disabled = !isMarkdown;
+    pdfBtn.disabled = !isMarkdown;
+}
+
+// Switch between Markdown and LaTeX
+function switchMode(newMode) {
+    if (newMode === currentMode) return;
+
+    saveContent();
+
+    currentMode = newMode;
+
+    localStorage.setItem("editorMode", currentMode);
+
+    updateModeButtons();
+    loadContent();
+}
+
+// Mode button events
+markdownModeBtn.addEventListener("click", () => {
+    switchMode("markdown");
+});
+
+latexModeBtn.addEventListener("click", () => {
+    switchMode("latex");
+});
+
+// Initial setup
+updateModeButtons();
+loadContent();
+
+// Live typing and autosave
 editor.addEventListener("input", () => {
-    const value = editor.value;
-    updatePreview(value);
-    localStorage.setItem("md", value);
+    updatePreview(editor.value);
+    saveContent();
 });
 
 // PDF export
@@ -148,12 +239,15 @@ fileInput.addEventListener("change", (e) => {
     const reader = new FileReader();
 
     reader.onload = (event) => {
-        const content = event.target.result;
+    const content = event.target.result;
 
+    localStorage.setItem("md", content);
+
+    if (currentMode === "markdown") {
         editor.value = content;
         updatePreview(content);
-        localStorage.setItem("md", content);
-    };
+    }
+};
 
     reader.readAsText(file);
 });
